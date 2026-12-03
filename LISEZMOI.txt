@@ -1,0 +1,7 @@
+LE PATIO D'OR - MENU DIGITAL
+1. Ouvrez index.html dans Chrome (double-clic).
+2. Pour changer une photo : remplacez le fichier du meme nom dans le dossier images/ (ex. images/plat-poulet-braise-ivoire.jpg).
+3. Logo : images/logo-le-patio-dor.jpg - Photo d'accueil : images/accueil-restaurant.jpg
+4. Numero WhatsApp de la cuisine : dans index.html, cherchez WA_NUMBER et remplacez les X.
+5. Prix et plats : tableau M dans index.html.
+Internet est necessaire uniquement pour les polices Google (sinon une police de secours s'affiche).

@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Le Patio d’Or — Carte digitale</title>
+<link rel="icon" href="images/logo-le-patio-dor.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#FAF6EC;--surf:#FFFFFF;--ink:#0B1F4B;--mute:#5E6985;--gold:#B8862A;--gold2:#E3B34E;--line:#E7DFCB;--ph1:#EFE6CE;--ph2:#E2D3A8;--ok:#1E9E5A;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#081028;--surf:#101A3A;--ink:#F4EEDD;--mute:#A4AECB;--gold:#E3B34E;--gold2:#F2CF7E;--line:#24305A;--ph1:#17224A;--ph2:#1F2D5E;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#081028;--surf:#101A3A;--ink:#F4EEDD;--mute:#A4AECB;--gold:#E3B34E;--gold2:#F2CF7E;--line:#24305A;--ph1:#17224A;--ph2:#1F2D5E;color-scheme:dark}
+*{box-sizing:border-box}
+html:root:not([data-x]){--bg:#FFFBF2;--surf:#FFFFFF;--ink:#0B1F4B;--mute:#5E6985;--gold:#B8862A;--gold2:#E3B34E;--line:#F0E6CC;--ph1:#EFE6CE;--ph2:#E2D3A8;color-scheme:light}
+html,body{background:var(--bg)}
+body{background-image:radial-gradient(60% 30% at 100% 8%,rgba(227,179,78,.2),transparent),radial-gradient(55% 30% at 0 45%,rgba(30,158,90,.09),transparent),radial-gradient(60% 30% at 100% 85%,rgba(227,179,78,.16),transparent)}
+body{margin:0;color:var(--ink);font:400 16px/1.45 Manrope,system-ui,sans-serif;padding-bottom:170px}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+body::after{content:"";position:fixed;inset:auto 0 0;height:130px;background:linear-gradient(transparent,var(--bg) 70%);pointer-events:none;z-index:35}
+button{font:inherit;color:inherit;cursor:pointer}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;margin:0}
+/* Bandeau d’accueil compact */
+.ban{position:relative;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;padding:18px 18px 48px;color:#fff;background:#17224A center/cover;overflow:hidden}
+.ban::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,16,40,.3),rgba(8,16,40,.02) 40%,rgba(8,16,40,.62))}.ban h1,.ban p{text-shadow:0 2px 14px rgba(0,0,0,.45)}
+.ban>*{position:relative;max-width:1080px;width:100%;margin:0 auto}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.logo{width:78px;height:78px;border-radius:50%;background:#fff;box-shadow:0 8px 22px -8px #000,0 0 0 2px var(--gold2);overflow:hidden;display:flex;align-items:center;justify-content:center;flex:none}
+.logo img{width:100%;height:100%;object-fit:contain;padding:3px}
+.logo em{font:700 8px/1.1 ui-monospace,monospace;color:#0B1F4B;text-align:center;font-style:normal}
+.chips{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.chips a,.chips span{display:inline-flex;gap:7px;align-items:center;background:rgba(255,255,255,.16);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.28);padding:7px 12px;border-radius:99px;color:#fff;text-decoration:none;font-size:13px}
+.chips svg{width:15px;height:15px;stroke:var(--gold2);fill:none;stroke-width:2}
+.dot{width:8px;height:8px;border-radius:50%;background:#44E08A;box-shadow:0 0 0 0 #44E08A;animation:pulse 2s infinite}
+.dot.off{background:#aaa;animation:none}
+@keyframes pulse{70%{box-shadow:0 0 0 8px transparent}}
+.ban h1{font-size:clamp(30px,7vw,46px);line-height:1.05;font-weight:500;margin-top:26px}
+.ban h1 i{color:var(--gold2)}
+.ban p{margin:8px 0 0;font-size:15px;opacity:.9;max-width:34ch}
+/* Onglets */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 93%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.tabs div{display:flex;gap:6px;overflow-x:auto;padding:10px 14px;scrollbar-width:none;max-width:1080px;margin:auto}
+.tabs div::-webkit-scrollbar{display:none}
+.tabs button{flex:none;display:flex;align-items:center;gap:7px;border:1.5px solid var(--line);background:var(--surf);padding:9px 15px;border-radius:99px;font-weight:700;font-size:14px;transition:.25s}
+.tabs button .n{background:var(--gold);color:#fff;border-radius:99px;font-size:11px;min-width:18px;height:18px;display:none;align-items:center;justify-content:center;padding:0 5px}
+.tabs button .n.on{display:inline-flex}
+.tabs button.on{background:var(--ink);color:var(--bg);border-color:var(--ink);transform:translateY(-1px)}
+main{max-width:1080px;margin:auto;padding:0 16px;min-height:60vh}
+.panel{animation:in .4s cubic-bezier(.2,.8,.2,1)}
+.panel.l{animation-name:inl}
+@keyframes in{from{opacity:0}}
+@keyframes inl{from{opacity:0}}
+.head{padding:20px 22px 18px;margin-top:22px;background:linear-gradient(120deg,var(--surf),#FFF3D8);border:1px solid var(--line);border-radius:24px;box-shadow:0 14px 30px -22px rgba(11,31,75,.5)}
+.head h2{font-size:32px;font-weight:700}
+.head p{margin:4px 0 0;color:var(--mute);font-style:italic;font-family:Fraunces,Georgia,serif}
+.head::after{content:"";display:block;width:54px;height:3px;border-radius:3px;background:linear-gradient(90deg,var(--gold2),var(--gold));margin-top:14px}
+.grid{display:grid;gap:14px;margin-top:18px}
+@media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+.card{display:grid;grid-template-columns:112px 1fr;gap:14px;background:var(--surf);border:1px solid var(--line);border-radius:20px;padding:10px;transition:transform .3s,box-shadow .3s}
+@keyframes up{from{opacity:0;transform:translateY(16px)}}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 30px -16px var(--ink)}
+.card .ph{min-height:112px;height:auto;align-self:stretch;border-radius:14px}
+.card .ph img{transition:transform .6s}
+.card:hover .ph img{transform:scale(1.07)}
+.tx{display:flex;flex-direction:column;min-width:0}
+.card h3{font-size:17px;line-height:1.2;font-weight:700;min-height:2.4em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.card p{margin:4px 0 10px;color:var(--mute);font-size:13px;line-height:1.35;min-height:4.05em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.b{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.price{font-weight:800;color:var(--gold);white-space:nowrap;font-size:15px}
+@media(min-width:700px){.card{grid-template-columns:1fr;padding:0;overflow:hidden;gap:0}.card .ph{height:190px;border-radius:0}.tx{padding:14px}}
+.add{background:var(--ink);color:var(--bg);border:0;border-radius:99px;padding:0 16px;height:38px;font-weight:700;font-size:13px;white-space:nowrap;transition:transform .15s}
+.add:active{transform:scale(.92)}
+.qty{display:inline-flex;align-items:center;height:38px;border:1.5px solid var(--gold);border-radius:99px;overflow:hidden;animation:pop .25s}
+@keyframes pop{from{transform:scale(.85)}}
+.qty button{background:none;border:0;width:34px;height:34px;font-size:18px;font-weight:700}
+.qty b{min-width:20px;text-align:center}
+.ph{position:relative;display:flex;align-items:center;justify-content:center;text-align:center;background:repeating-linear-gradient(45deg,var(--ph1),var(--ph1) 10px,var(--ph2) 10px,var(--ph2) 20px);overflow:hidden}
+.ph em{font:600 9.5px/1.25 ui-monospace,monospace;color:var(--ink);background:var(--surf);padding:4px 6px;border-radius:6px;max-width:92%;word-break:break-all;font-style:normal}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.next{display:block;margin:26px auto 0;background:none;border:1.5px dashed var(--gold);color:var(--ink);border-radius:99px;padding:12px 22px;font-weight:700}
+.next:hover{background:var(--surf)}
+footer{text-align:center;color:var(--mute);font-size:13.5px;max-width:560px;width:calc(100% - 32px);margin:50px auto 0;padding:26px 18px;background:var(--surf);border:1px solid var(--line);border-radius:28px;box-shadow:0 18px 40px -26px rgba(11,31,75,.5)}.fl{height:3px;max-width:120px;margin:0 auto 22px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--gold2),transparent)}footer h3{font-size:25px;color:var(--ink)}footer p{margin:6px auto 14px;max-width:36ch}.fm{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:14px}.fm span,.fm a{background:var(--surf);border:1px solid var(--line);border-radius:99px;padding:8px 14px;color:var(--ink);text-decoration:none;font-weight:500}.fm a:hover{border-color:var(--gold)}
+/* Panier flottant + suggestion discrète */
+.fab{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(env(safe-area-inset-bottom,0px) + 16px);z-index:40;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;border:0;border-radius:99px;padding:15px 26px;font-weight:800;box-shadow:0 14px 30px -10px rgba(0,0,0,.55);display:flex;gap:10px;align-items:center;white-space:nowrap;transition:transform .2s}
+.fab.bump{transform:translateX(-50%) scale(1.07)}.fab{animation:glow 3.2s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 14px 36px -6px rgba(227,179,78,.95)}}
+#prog{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:3px;transform:scaleX(0);transform-origin:0 50%;background:linear-gradient(90deg,var(--gold2),var(--gold));z-index:45}
+.fc{transition:transform .3s,box-shadow .3s}.fc:hover{transform:translateY(-4px);box-shadow:0 16px 28px -14px rgba(11,31,75,.55)}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1);transition-delay:var(--d,0ms);will-change:opacity,transform}.rv.l{transform:translateX(-26px)}.rv.r{transform:translateX(26px)}.rv.in{opacity:1;transform:none}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}}@keyframes drop{from{opacity:0;transform:scale(.6) rotate(-12deg)}}
+.logo{animation:drop .8s .1s cubic-bezier(.2,.9,.3,1.2) both}.ban h1{animation:rise .8s .25s both}.ban p{animation:rise .8s .4s both}.chips{animation:rise .8s .15s both}
+.steps b{transition:transform .3s}.steps div:hover b{transform:scale(1.18) rotate(-6deg)}
+.tabs button:hover{border-color:var(--gold);transform:translateY(-1px)}
+.add{transition:transform .15s,filter .2s}.add:hover{filter:brightness(1.25);transform:translateY(-1px)}
+.fab:hover{transform:translateX(-50%) translateY(-2px)}
+.intro{max-width:1080px;margin:-30px auto 0;padding:0 16px;position:relative;z-index:2}.steps{display:grid;grid-template-columns:repeat(3,1fr);background:var(--surf);border-radius:20px;border:1px solid var(--line);box-shadow:0 16px 34px -18px rgba(11,31,75,.45);overflow:hidden}.steps div{padding:14px 6px;text-align:center;font-size:13px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;border-right:1px dashed var(--line)}.steps div:last-child{border:0}.steps b{width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--gold2),var(--gold));color:#1a1204;display:flex;align-items:center;justify-content:center}
+.favh h2{font-size:22px;margin:26px 0 10px;display:flex;align-items:center;gap:8px}.favh h2::before{content:"✦";color:var(--gold)}.fav{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 16px;scroll-snap-type:x mandatory;scrollbar-width:none}.fav::-webkit-scrollbar{display:none}.fc{flex:none;width:176px;scroll-snap-align:start;background:var(--surf);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 22px -16px rgba(11,31,75,.5)}.fc .ph{height:104px}.fc .i{padding:10px}.fc h3{font-size:14.5px;line-height:1.2;height:2.4em;overflow:hidden}.fc .b{margin-top:8px;flex-wrap:wrap}
+.snack{position:fixed;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 82px);transform:translate(-50%,20px);opacity:0;pointer-events:none;z-index:41;width:min(92vw,440px);background:var(--ink);color:var(--bg);border-radius:18px;padding:12px 14px;box-shadow:0 16px 34px -12px #000;transition:.35s}
+.snack.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.snack .r{display:flex;justify-content:space-between;align-items:center;font-size:14px;font-weight:700}
+.snack .r button{background:none;border:0;color:inherit;opacity:.7;font-size:16px}
+.snack .c{display:flex;gap:6px;margin-top:8px}
+.snack .c button{flex:1;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:12px;color:inherit;padding:8px 2px;font-size:12.5px;font-weight:700}
+.ov{position:fixed;inset:0;background:rgba(11,31,75,.26);backdrop-filter:blur(5px);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.ov.show{display:flex}
+.sheet{--bg:#FFFCF5;--surf:#FFFFFF;--ink:#0B1F4B;--mute:#5E6985;--gold:#B8862A;--gold2:#E3B34E;--line:#F0E6CC;color-scheme:light;color:var(--ink);background:radial-gradient(130% 55% at 50% 0,#FFF1CF,#FFFCF5 60%);width:100%;max-width:560px;max-height:92vh;overflow:auto;border-radius:32px 32px 0 0;padding:22px 20px calc(env(safe-area-inset-bottom,0px) + 24px);box-shadow:0 -18px 50px -18px rgba(11,31,75,.35);animation:sh .3s ease}
+.th{width:56px;height:56px;border-radius:14px;overflow:hidden;flex:none;box-shadow:0 4px 12px -6px rgba(11,31,75,.4)}.th .ph{height:100%;width:100%}
+@keyframes sh{from{transform:translateY(40px);opacity:0}}
+@media(min-width:700px){.ov{align-items:center}.sheet{border-radius:24px}}
+.sheet h3{font-size:24px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.x{background:var(--surf);border:1px solid var(--line);border-radius:50%;width:34px;height:34px;font-size:16px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px dashed var(--line)}
+.row>span:not(.qty){flex:1;font-size:14.5px;line-height:1.3}
+.tot{display:flex;justify-content:space-between;font-weight:800;font-size:19px;padding:14px 16px;margin-top:14px;background:var(--surf);border:1px solid var(--line);border-radius:16px;box-shadow:0 6px 18px -12px rgba(184,134,42,.6)}
+.lbl{font-weight:700;font-size:12.5px;letter-spacing:.06em;text-transform:uppercase;color:var(--mute);margin:16px 0 8px}
+.opts{display:grid;gap:8px}
+.opt{display:flex;gap:10px;align-items:center;border:1.5px solid var(--line);background:var(--surf);border-radius:14px;padding:12px 14px;cursor:pointer}
+.opt:has(input:checked){border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 22%,transparent)}
+.opt input{accent-color:var(--gold)}
+input[type=text],input[type=tel],textarea{width:100%;font:inherit;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:12px;padding:12px;margin-top:8px}
+input:focus,textarea:focus{outline:2px solid var(--gold);border-color:transparent}
+.send{width:100%;margin-top:18px;background:linear-gradient(135deg,#F0C660,#C9962B);color:#1a1204;border:0;border-radius:16px;padding:16px;font-weight:800;font-size:16px;box-shadow:0 10px 22px -10px rgba(184,134,42,.8)}
+.err{color:#C0392B;font-size:13px;margin-top:8px;min-height:18px}
+.mini{display:flex;gap:8px;flex-wrap:wrap}
+.mini button{background:var(--surf);border:1.5px solid var(--gold);border-radius:99px;padding:8px 14px;font-weight:700;font-size:13px}
+pre.tk{background:var(--surf);border:1px dashed var(--gold);border-radius:14px;padding:16px;white-space:pre-wrap;font:13px/1.55 ui-monospace,Menlo,monospace;margin:0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.two a,.two button{text-align:center;text-decoration:none;border-radius:12px;padding:13px;font-weight:700;border:1.5px solid var(--ink);background:none;color:var(--ink)}
+.two a{background:#1FAF5A;border-color:#1FAF5A;color:#fff}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="prog"></div>
+<header class="ban" id="ban">
+  <div class="top">
+    <div class="logo" id="logo"></div>
+    <div class="chips">
+      <span><i class="dot" id="dot"></i><b id="st" style="font-weight:500"></b></span>
+      <a href="https://maps.google.com/?q=Abidjan+Côte+d’Ivoire" target="_blank" rel="noopener" aria-label="Voir sur Google Maps"><svg viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Abidjan</a>
+    </div>
+  </div>
+  <div>
+    <h1 id="hi"></h1>
+    <p id="sub"></p>
+  </div>
+</header>
+<section class="intro"><div class="steps"><div><b>1</b>Choisissez</div><div><b>2</b>Ajoutez</div><div><b>3</b>On vous sert</div></div><div class="favh"><h2>Les favoris du moment</h2></div><div class="fav" id="fav"></div></section>
+<nav class="tabs" id="tabs"><div id="tabbar" role="tablist"></div></nav>
+<main id="main"></main>
+<footer><div class="fl"></div><h3>Merci de votre visite !</h3><p>Une envie, une question ? Faites signe au personnel, on est là pour vous.</p><div class="fm"><span>🕖 Tous les jours · 07h00 – 23h30</span><a href="https://maps.google.com/?q=Abidjan+Côte+d’Ivoire" target="_blank" rel="noopener">📍 Abidjan, Côte d’Ivoire</a></div><small>Le Patio d’Or · Restaurant &amp; service en chambre</small></footer>
+
+<div class="snack" id="snack"></div>
+<button class="fab" id="fab" aria-label="Ouvrir le panier"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4zM3 6h18M16 10a4 4 0 0 1-8 0"/></svg><span id="fabt"></span></button>
+<div class="ov" id="ov"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* ===== IMAGES : remplacez/ajoutez vos chemins, ex. IMAGES["plat-poulet-braise-ivoire"]="images/poulet.jpg" ===== */
+const IMAGES={
+ "logo": "images/logo-le-patio-dor.jpg",
+ "hero": "images/accueil-restaurant.jpg",
+ "boisson-eau-minerale": "images/boisson-eau-minerale.jpg",
+ "boisson-campari-tournee": "images/boisson-campari-tournee.jpg",
+ "boisson-vin-rouge-bordeaux": "images/boisson-vin-rouge-bordeaux.jpg",
+ "jus-bissap-menthe": "images/jus-bissap-menthe.jpg",
+ "cocktail-mojito-passion": "images/cocktail-mojito-passion.jpg",
+ "cocktail-signature-patio-dor": "images/cocktail-signature-patio-dor.jpg",
+ "dessert-salade-fruits-exotiques": "images/dessert-salade-fruits-exotiques.jpg",
+ "dessert-tarte-fine-mangue": "images/dessert-tarte-fine-mangue.jpg",
+ "dessert-fondant-chocolat-glace": "images/dessert-fondant-chocolat-glace.jpg",
+ "accomp-attieke-frais": "images/accomp-attieke-frais.jpg",
+ "accomp-frites-maison": "images/accomp-frites-maison.jpg",
+ "accomp-alloco-dore": "images/accomp-alloco-dore.jpg",
+ "plat-filet-boeuf-sauce-poivre": "images/plat-filet-boeuf-sauce-poivre.jpg",
+ "plat-poulet-braise-ivoire": "images/plat-poulet-braise-ivoire.jpg",
+ "plat-pave-capitaine-braise": "images/plat-pave-capitaine-braise.jpg",
+ "entree-carpaccio-boeuf": "images/entree-carpaccio-boeuf.jpg",
+ "entree-accras-morue": "images/entree-accras-morue.jpg",
+ "entree-salade-avocat-crevettes": "images/entree-salade-avocat-crevettes.jpg"
+};
+const WA_NUMBER="225XXXXXXXXXX"; // numéro WhatsApp de la cuisine
+const CATS=[["entrees","Entrées","Pour ouvrir l’appétit"],["plats","Plats principaux","Le cœur du repas, braisé et généreux"],["accomp","Accompagnements","Pour compléter votre assiette — c’est vous qui voyez"],["desserts","Desserts","La petite douceur de la fin"],["cocktails","Cocktails & jus","Frais, fruités, bien glacés"],["boissons","Vins & boissons","À partager, ou pas"]];
+const ACC=["accomp-alloco-dore","accomp-attieke-frais","accomp-frites-maison"];
+const M=[
+["entrees","entree-salade-avocat-crevettes","Salade Avocat & Crevettes Grillées","Avocat fondant, crevettes grillées minute, crudités croquantes et une pointe de piment.",4500],
+["entrees","entree-accras-morue","Accras de Morue Croustillants","Dorés, moelleux au cœur, servis avec leur sauce pimentée et un quartier de citron vert.",3500],
+["entrees","entree-carpaccio-boeuf","Carpaccio de Bœuf au Parmesan","Tranches fines de bœuf, copeaux de parmesan, jeunes pousses et filet d’huile d’olive.",5000],
+["plats","plat-pave-capitaine-braise","Pavé de Capitaine Braisé","Braisé à la flamme, nappé d’une sauce vierge fraîche : tomate, herbes et citron.",8500],
+["plats","plat-poulet-braise-ivoire","Poulet Braisé Façon Ivoire","Mariné à l’ivoirienne, braisé tendre et fumé, avec oignons et poivrons grillés.",7500],
+["plats","plat-filet-boeuf-sauce-poivre","Filet de Bœuf Grillé","Tendre et juteux, grillé à point, relevé d’une sauce au poivre.",10000],
+["accomp","accomp-alloco-dore","Alloco Doré","Bananes plantain dorées et caramélisées à souhait.",1500],
+["accomp","accomp-attieke-frais","Attiéké Frais","Semoule de manioc fraîche, légère et parfumée, la compagne idéale du poisson.",1000],
+["accomp","accomp-frites-maison","Frites Maison","Coupées et dorées sur place, bien croustillantes.",1500],
+["desserts","dessert-fondant-chocolat-glace","Fondant au Chocolat & Glace Vanille","Un cœur chaud de chocolat, une boule de vanille qui fond doucement dessus.",4000],
+["desserts","dessert-tarte-fine-mangue","Tarte Fine aux Mangues Fraîches","Mangues fraîches et juteuses sur un sablé croustillant.",3500],
+["desserts","dessert-salade-fruits-exotiques","Salade de Fruits Exotiques","Un arc-en-ciel de fruits frais, léger comme tout.",2500],
+["cocktails","cocktail-signature-patio-dor","Cocktail Signature Patio d’Or","Ananas, passion et menthe fraîche. Sans alcool, tout en fraîcheur.",3500],
+["cocktails","cocktail-mojito-passion","Mojito Passion","Menthe, citron vert et fruit de la passion : le classique version tropicale.",4500],
+["cocktails","jus-bissap-menthe","Jus de Bissap Frais à la Menthe","Fleurs d’hibiscus infusées, menthe fraîche. La boisson d’ici, bien glacée.",2000],
+["boissons","boisson-vin-rouge-bordeaux","Vin Rouge Bordeaux","Bouteille de 75 cl, un rouge de Bordeaux à partager à table.",18000],
+["boissons","boisson-campari-tournee","Campari","La tournée : l’apéritif amer et pétillant d’envie.",4000],
+["boissons","boisson-eau-minerale","Eau Minérale","Bouteille de 1,5 L, bien fraîche.",1000]
+].map(a=>({c:a[0],id:a[1],n:a[2],d:a[3],p:a[4]}));
+const byId=Object.fromEntries(M.map(m=>[m.id,m]));
+const cart={};let cur=0,cartOpen=false,snT;
+const $=s=>document.querySelector(s);
+const $$=s=>[...document.querySelectorAll(s)];
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){const t=en.target;io.unobserve(t);t.classList.add("in");setTimeout(()=>{t.classList.remove("rv","l","r","in");t.style.removeProperty("--d")},1100)}}),{threshold:.1,rootMargin:"0px 0px -5% 0px"});
+function rv(els,cls){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;els.forEach((e,k)=>{e.classList.add("rv");if(cls){const c=cls(k);if(c)e.classList.add(c)}e.style.setProperty("--d",(k%3)*90+"ms");io.observe(e)})}
+const pg=$("#prog");let tk=0;addEventListener("scroll",()=>{if(!tk){tk=1;requestAnimationFrame(()=>{const m=document.documentElement.scrollHeight-innerHeight;pg.style.transform=`scaleX(${m>0?scrollY/m:0})`;tk=0})}},{passive:true});
+const fmt=n=>n.toLocaleString("fr-FR").replace(/[\u202f\u00a0]/g," ")+" FCFA";
+const total=()=>Object.entries(cart).reduce((a,[i,q])=>a+byId[i].p*q,0);
+const ph=(k)=>`<div class="ph">${IMAGES[k]?`<img src="${IMAGES[k]}" alt="" loading="lazy" ${/campari|vin-|eau-/.test(k)?'style="object-fit:contain;background:#fff"':""}>`:`<em>images/${k}.jpg</em>`}</div>`;
+
+/* Accueil vivant */
+const h=new Date().getHours()+new Date().getMinutes()/60,nm=h<12?"Bonjour":h<18?"Bon après-midi":"Bonsoir";
+$("#hi").innerHTML=`${nm},<br>bienvenue au <i>Patio d’Or</i>`;
+$("#sub").textContent=h<11?"Un petit-déjeuner ou déjeuner ? Choisissez, on s’occupe du reste.":h<18?"Une envie ? Choisissez, on prépare et on vous apporte.":"Belle soirée ! Choisissez, on s’occupe du reste.";
+const open_=h>=7&&h<23.5;$("#st").textContent=open_?"Ouvert · jusqu’à 23h30":"Ouvre à 07h00";if(!open_)$("#dot").classList.add("off");
+if(IMAGES.hero)$("#ban").style.backgroundImage=`url(${IMAGES.hero})`;
+$("#logo").innerHTML=IMAGES.logo?`<img src="${IMAGES.logo}" alt="Le Patio d’Or">`:"<em>logo</em>";
+
+function ctl(id){const q=cart[id]||0;return q?`<span class="qty"><button data-m="${id}" aria-label="Retirer">−</button><b>${q}</b><button data-p="${id}" aria-label="Ajouter">+</button></span>`:`<button class="add" data-a="${id}">+ Ajouter</button>`}
+function renderTabs(){$("#tabbar").innerHTML=CATS.map((c,i)=>{const n=M.filter(m=>m.c===c[0]).reduce((a,m)=>a+(cart[m.id]||0),0);return`<button role="tab" data-t="${i}" class="${i===cur?"on":""}">${c[1]}<span class="n ${n?"on":""}">${n}</span></button>`}).join("")}
+function show(i,dir){
+  cur=i;const c=CATS[i];
+  $("#main").innerHTML=`<div class="panel ${dir<0?"l":""}"><div class="head"><h2>${c[1]}</h2><p>${c[2]}</p></div><div class="grid">`+M.filter(m=>m.c===c[0]).map((m,k)=>`<article class="card" style="--i:${k}">${ph(m.id)}<div class="tx"><h3>${m.n}</h3><p>${m.d}</p><div class="b"><span class="price">${fmt(m.p)}</span><span data-ctl="${m.id}">${ctl(m.id)}</span></div></div></article>`).join("")+`</div><button class="next" data-t="${(i+1)%CATS.length}">${i<CATS.length-1?"Suite : "+CATS[i+1][1]+" →":"↺ Revenir aux entrées"}</button></div>`;
+  rv($$(".panel .head,.panel .next"));rv($$(".panel .card"),k=>innerWidth<700?(k%2?"r":"l"):"");renderTabs();const b=$(`[data-t="${i}"]`);b&&b.scrollIntoView({inline:"center",block:"nearest",behavior:"smooth"});
+  const top=$("#tabs").offsetTop;if(scrollY>top)scrollTo({top,behavior:"smooth"});
+}
+function refresh(){
+  document.querySelectorAll("[data-ctl]").forEach(e=>e.innerHTML=ctl(e.dataset.ctl));
+  const n=Object.values(cart).reduce((a,b)=>a+b,0);
+  $("#fabt").textContent=`Mon panier (${n}) • ${fmt(total())}`;renderTabs();
+}
+function bump(){const f=$("#fab");f.classList.add("bump");setTimeout(()=>f.classList.remove("bump"),180)}
+function add(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];refresh();bump();if(cartOpen)renderCart()}
+const openS=x=>{$("#sheet").innerHTML=x;$("#ov").classList.add("show")};
+const close=()=>{$("#ov").classList.remove("show");cartOpen=false};
+function snack(){
+  const s=$("#snack");
+  s.innerHTML=`<div class="r"><span>Un accompagnement avec ça ? <small style="opacity:.7;font-weight:400">(facultatif)</small></span><button data-sx aria-label="Ignorer">✕</button></div><div class="c">${ACC.map(i=>`<button data-sk="${i}">+ ${byId[i].n.split(" ")[0]}</button>`).join("")}</div>`;
+  s.classList.add("show");clearTimeout(snT);snT=setTimeout(()=>s.classList.remove("show"),7000);
+}
+document.addEventListener("click",e=>{
+  const t=e.target.closest("button,a");if(!t)return;const d=t.dataset;
+  if(d.a)add(d.a,1);
+  else if(d.p)add(d.p,1);
+  else if(d.m)add(d.m,-1);
+  else if(d.t!==undefined){const i=+d.t;if(i!==cur)show(i,i>cur?1:-1)}
+  else if(d.sk){add(d.sk,1);$("#snack").classList.remove("show")}
+  else if(d.sx!==undefined)$("#snack").classList.remove("show");
+  else if(d.close!==undefined)close();
+});
+$("#ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
+$("#fab").onclick=()=>{$("#snack").classList.remove("show");cartOpen=true;renderCart()};
+let sx=0,sy=0;
+$("#main").addEventListener("touchstart",e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY},{passive:true});
+$("#main").addEventListener("touchend",e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;if(Math.abs(dx)>70&&Math.abs(dy)<45){const i=cur+(dx<0?1:-1);if(i>=0&&i<CATS.length)show(i,dx<0?1:-1)}},{passive:true});
+
+function renderCart(){
+  const keep=$("#f")?formState():null,ids=Object.keys(cart);
+  const sug=`<div class="mini">${ACC.map(i=>`<button data-p="${i}">+ ${byId[i].n} · ${fmt(byId[i].p)}</button>`).join("")}</div>`;
+  if(!ids.length){openS(`<h3>Mon panier<button class="x" data-close>✕</button></h3><p style="color:var(--mute)">Il est encore vide… Parcourez la carte, tout a l’air bon !</p><button class="send" data-close>Voir la carte</button>`);return}
+  const hasPlat=ids.some(i=>byId[i].c==="plats");
+  openS(`<h3>Mon panier<button class="x" data-close>✕</button></h3>
+  ${ids.map(i=>`<div class="row"><div class="th">${ph(i)}</div><span>${byId[i].n}<br><b style="color:var(--gold)">${fmt(byId[i].p*cart[i])}</b></span>${ctl(i)}</div>`).join("")}
+  
+  <div class="tot"><span>Total</span><span>${fmt(total())}</span></div>
+  <form id="f" onsubmit="return false">
+  <div class="lbl">Où êtes-vous ?</div>
+  <div class="opts">
+   <label class="opt"><input type="radio" name="lieu" value="room" checked>🛏️ En chambre d’hôtel</label>
+   <label class="opt"><input type="radio" name="lieu" value="table">🍽️ Sur place au restaurant</label>
+   <label class="opt"><input type="radio" name="lieu" value="go">🛵 À emporter / Livraison</label>
+  </div>
+  <input type="text" id="loc" placeholder="Numéro de chambre">
+  <div class="lbl">Vos coordonnées</div>
+  <input type="text" id="nom" placeholder="Nom" autocomplete="name">
+  <input type="tel" id="tel" placeholder="Numéro de téléphone" autocomplete="tel">
+  <div class="lbl">Une précision ? (facultatif)</div>
+  <textarea id="note" rows="2" placeholder="Une demande particulière ? Écrivez-la ici…"></textarea>
+  <div class="err" id="err"></div>
+  <button class="send" id="send">Envoyer la commande</button></form>`);
+  const f=$("#f"),L={room:["Numéro de chambre",1],table:["Numéro de table (optionnel)",0],go:["Quartier / Adresse",1]};
+  const setLoc=()=>{$("#loc").placeholder=L[f.lieu.value][0]};
+  f.addEventListener("change",setLoc);
+  if(keep){f.lieu.value=keep.lieu;$("#loc").value=keep.loc;$("#nom").value=keep.nom;$("#tel").value=keep.tel;$("#note").value=keep.note;setLoc()}
+  $("#send").onclick=()=>{const s=formState();
+    if(!s.nom||!s.tel)return $("#err").textContent="Dites-nous votre nom et votre numéro, pour qu’on puisse vous joindre.";
+    if(L[s.lieu][1]&&!s.loc)return $("#err").textContent="Il nous manque : "+L[s.lieu][0].toLowerCase()+".";
+    ticket(s)};
+}
+function formState(){const f=$("#f");return{lieu:f.lieu.value,loc:$("#loc").value.trim(),nom:$("#nom").value.trim(),tel:$("#tel").value.trim(),note:$("#note").value.trim()}}
+function ticket(s){
+  const lieu={room:`En chambre d’hôtel — Chambre N° ${s.loc}`,table:`Sur place au restaurant${s.loc?" — Table N° "+s.loc:""}`,go:`À emporter / Livraison — ${s.loc}`}[s.lieu];
+  const txt=["NOUVELLE COMMANDE — LE PATIO D’OR","","Lieu : "+lieu,`Client : ${s.nom} (${s.tel})`,"","Commande :",...Object.entries(cart).map(([i,q])=>`${q}x ${byId[i].n} — ${fmt(byId[i].p*q)}`),...(s.note?["","Précision cuisine : « "+s.note+" »"]:[]),"","Total : "+fmt(total())].join("\n");
+  openS(`<h3>C’est prêt, <span id="pn"></span> !<button class="x" data-close>✕</button></h3><p style="margin:0 0 12px;color:var(--mute)">Voici le ticket pour la cuisine. Envoyez-le sur WhatsApp et on s’occupe du reste. Bon appétit 🍽️</p><pre class="tk" id="tk"></pre>
+  <div class="two"><a href="https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(txt)}" target="_blank" rel="noopener">Envoyer sur WhatsApp</a><button id="cp">Copier</button></div>`);
+  $("#pn").textContent=s.nom.split(" ")[0];$("#tk").textContent=txt;
+  $("#cp").onclick=()=>{try{navigator.clipboard.writeText(txt);$("#cp").textContent="Copié ✓"}catch(e){$("#cp").textContent="Sélectionnez le texte"}};
+}
+$("#fav").innerHTML=["plat-poulet-braise-ivoire","entree-accras-morue","cocktail-signature-patio-dor","dessert-tarte-fine-mangue","plat-pave-capitaine-braise"].map(i=>`<div class="fc">${ph(i)}<div class="i"><h3>${byId[i].n}</h3><div class="b"><span class="price">${fmt(byId[i].p)}</span><span data-ctl="${i}">${ctl(i)}</span></div></div></div>`).join("");
+show(0,1);refresh();
+rv($$(".steps,.favh,.fc,footer"));
+</script>
+</body>
+</html>
